@@ -1,0 +1,21 @@
+2026-12-24 14:09:23 | LOAD FileMissing: No save file yet; starting empty.
+2026-12-24 14:09:23 | ADD player #1 PixelKnight
+2026-12-24 14:09:23 | ADD player #2 NovaStar
+2026-12-24 14:09:23 | ADD player #3 maze_runner
+2026-12-24 14:09:23 | SESSION player #1 game='Star Quest' hours=3.5 score=1200
+2026-12-24 14:09:23 | SESSION player #2 game='Star Quest' hours=6 score=1850
+2026-12-24 14:09:23 | SESSION player #3 game='Maze Deluxe' hours=2 score=640
+2026-12-24 14:09:23 | SESSION player #1 game='Maze Deluxe' hours=1.5 score=720
+2026-12-24 14:09:23 | REPORT most-active rows=3
+2026-12-24 14:09:23 | EXPORT most-active-20261224-140923-491.csv
+2026-12-24 14:09:23 | REPORT top-scores rows=4
+2026-12-24 14:09:23 | EXPORT top-scores-20261224-140923-494.csv
+2026-12-24 14:09:23 | CORRECT player #2 game='Star Quest' hours=6 score=1900
+2026-12-24 14:09:23 | SAVE 3 player(s)
+2026-12-29 20:36:30 | LOAD Loaded: Loaded 3 player(s).
+2026-12-29 20:38:33 | LOAD Loaded: Loaded 3 player(s).
+2026-12-29 20:42:16 | LOAD Loaded: Loaded 3 player(s).
+2026-12-29 20:42:33 | ADD player #4 John
+2026-12-29 20:44:17 | SESSION player #4 game='Star Quest' hours=2 score=900
+2026-12-29 20:46:08 | SAVE 4 player(s)
+2026-12-29 20:46:46 | LOAD Loaded: Loaded 4 player(s).

@@ -1,0 +1,28 @@
+sequenceDiagram
+actor User
+participant ConsoleMenu
+participant PlayerService
+participant PlayerRepository
+participant PlayerSearch
+participant Player
+participant FileActionLogger
+User->>ConsoleMenu : option 2, ID, game, hours, score
+ConsoleMenu->>PlayerService : GetPlayer(id)
+PlayerService->>PlayerRepository : FindById(id)
+PlayerRepository->>PlayerSearch : BinarySearchById(list, id)
+PlayerSearch-->>PlayerRepository : index
+PlayerRepository-->>PlayerService : player or null
+PlayerService-->>ConsoleMenu : player
+ConsoleMenu->>PlayerService : RecordSession(id, game, hours, score)
+PlayerService->>PlayerRepository : FindById(id)
+PlayerRepository-->>PlayerService : player
+PlayerService->>Player : RecordSession(game, hours, score)
+alt values valid
+  Player-->>PlayerService : updated
+  PlayerService->>FileActionLogger : Log("SESSION ...")
+  ConsoleMenu-->>User : show updated stats
+else invalid value
+  Player-->>ConsoleMenu : ValidationException
+  ConsoleMenu-->>User : friendly error
+end
+Note over ConsoleMenu: Data reaches players.json only on Save

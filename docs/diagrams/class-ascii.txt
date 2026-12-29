@@ -1,0 +1,13 @@
+
+        ConsoleMenu -------------------------------+
+             |                                     |
+             v                                     v
+       PlayerService                         ReportService --> ReportFactory --creates--> <<IReportStrategy>>
+        |    |     |                          |        |                                   ^            ^
+        |    |     +--> <<IActionLogger>> <---+        +--> CsvReportExporter       MostActive      TopScore
+        |    |                ^
+        |    |          FileActionLogger
+        |    +--> <<IPlayerStore>> <|.. JsonPlayerStore
+        +--> <<IPlayerRepository>> <|.. PlayerRepository (List<Player> + Dictionary<string,Player>)
+                                             | 0..*
+              EntityBase (abstract) <|--  Player  <*>-- 0..*  GameRecord

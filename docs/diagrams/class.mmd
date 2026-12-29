@@ -1,0 +1,65 @@
+classDiagram
+direction LR
+class EntityBase {
+    <<abstract>>
+    +int Id
+    +Describe()* string
+}
+class Player {
+    -List~GameRecord~ _games
+    +string Username
+    +double TotalHours
+    +long TopScore
+    +RecordSession()
+    +SetGameRecord()
+    +FindGame()
+    +Describe() string
+}
+class GameRecord {
+    +string GameTitle
+    +double HoursPlayed
+    +long HighScore
+}
+class IPlayerRepository {
+    <<interface>>
+    +Add()
+    +Remove()
+    +FindById()
+}
+class IPlayerStore {
+    <<interface>>
+    +Load()
+    +Save()
+}
+class IActionLogger {
+    <<interface>>
+    +Log()
+}
+class IReportStrategy {
+    <<interface>>
+    +Generate() Report
+}
+EntityBase <|-- Player
+Player *-- GameRecord
+IPlayerRepository <|.. PlayerRepository
+IPlayerStore <|.. JsonPlayerStore
+IActionLogger <|.. FileActionLogger
+IReportStrategy <|.. MostActiveReportStrategy
+IReportStrategy <|.. TopScoreReportStrategy
+PlayerRepository o-- Player
+ConsoleMenu --> PlayerService
+ConsoleMenu --> ReportService
+PlayerService --> IPlayerRepository
+PlayerService --> IPlayerStore
+PlayerService --> IActionLogger
+ReportService --> IPlayerRepository
+ReportService --> ReportFactory
+ReportService --> CsvReportExporter
+ReportService --> IActionLogger
+ReportFactory ..> IReportStrategy : creates
+IReportStrategy ..> Report
+PlayerRepository ..> PlayerSearch
+MostActiveReportStrategy ..> MergeSort
+TopScoreReportStrategy ..> MergeSort
+MostActiveReportStrategy ..> MostActiveComparer
+TopScoreReportStrategy ..> TopScoreComparer

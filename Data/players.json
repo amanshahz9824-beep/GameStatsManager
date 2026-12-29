@@ -1,0 +1,51 @@
+[
+  {
+    "Id": 1,
+    "Username": "PixelKnight",
+    "Games": [
+      {
+        "GameTitle": "Star Quest",
+        "HoursPlayed": 3.5,
+        "HighScore": 1200
+      },
+      {
+        "GameTitle": "Maze Deluxe",
+        "HoursPlayed": 1.5,
+        "HighScore": 720
+      }
+    ]
+  },
+  {
+    "Id": 2,
+    "Username": "NovaStar",
+    "Games": [
+      {
+        "GameTitle": "Star Quest",
+        "HoursPlayed": 6,
+        "HighScore": 1900
+      }
+    ]
+  },
+  {
+    "Id": 3,
+    "Username": "maze_runner",
+    "Games": [
+      {
+        "GameTitle": "Maze Deluxe",
+        "HoursPlayed": 2,
+        "HighScore": 640
+      }
+    ]
+  },
+  {
+    "Id": 4,
+    "Username": "John",
+    "Games": [
+      {
+        "GameTitle": "Star Quest",
+        "HoursPlayed": 2,
+        "HighScore": 900
+      }
+    ]
+  }
+]

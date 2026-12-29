@@ -1,0 +1,99 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam dpi 150
+left to right direction
+abstract class EntityBase {
++Id : int
++{abstract} Describe() : string
+}
+class Player {
+-_games : List<GameRecord>
++Username : string
++TotalHours : double
++TopScore : long
++RecordSession()
++SetGameRecord()
++FindGame()
++Describe()
+}
+class GameRecord {
++GameTitle : string
++HoursPlayed : double
++HighScore : long
+}
+interface IPlayerRepository
+interface IPlayerStore
+interface IActionLogger
+interface IReportStrategy {
++Generate(players, limit) : Report
+}
+class PlayerRepository {
+-_playersById : List<Player>
+-_playersByName : Dictionary<string,Player>
++Add()
++Remove()
++FindById()
++FindByUsername()
++SearchByUsername()
+}
+class JsonPlayerStore {
++Load() : LoadResult
++Save()
+}
+class FileActionLogger {
++Log()
+}
+class PlayerService {
++AddPlayer()
++RemovePlayer()
++RecordSession()
++CorrectRecord()
++Save()
++Load()
+}
+class ReportService {
++Generate()
++Export()
+}
+class ReportFactory {
++Create(type) : IReportStrategy
+}
+class MostActiveReportStrategy
+class TopScoreReportStrategy
+class CsvReportExporter {
++Export(report) : string
+}
+class Report
+class ConsoleMenu {
++Run()
+}
+class PlayerSearch <<static>>
+class MergeSort <<static>>
+class MostActiveComparer
+class TopScoreComparer
+EntityBase <|-- Player
+Player *-- "0..*" GameRecord
+IPlayerRepository <|.. PlayerRepository
+IPlayerStore <|.. JsonPlayerStore
+IActionLogger <|.. FileActionLogger
+IReportStrategy <|.. MostActiveReportStrategy
+IReportStrategy <|.. TopScoreReportStrategy
+PlayerRepository o-- "0..*" Player
+ConsoleMenu --> PlayerService
+ConsoleMenu --> ReportService
+PlayerService --> IPlayerRepository
+PlayerService --> IPlayerStore
+PlayerService --> IActionLogger
+ReportService --> IPlayerRepository
+ReportService --> ReportFactory
+ReportService --> CsvReportExporter
+ReportService --> IActionLogger
+ReportFactory ..> IReportStrategy : creates
+IReportStrategy ..> Report : returns
+CsvReportExporter ..> Report
+PlayerRepository ..> PlayerSearch
+MostActiveReportStrategy ..> MergeSort
+TopScoreReportStrategy ..> MergeSort
+MostActiveReportStrategy ..> MostActiveComparer
+TopScoreReportStrategy ..> TopScoreComparer
+@enduml
